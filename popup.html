@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Page Title</title>
+</head>
+<body>
+
+<h1>This is a Heading</h1>
+<p>This is a paragraph.</p>
+
+</body>
+</html><!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <title>India Blocker Stats</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    }
+    
+    body {
+      width: 350px;
+      min-height: 450px;
+      background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+      color: white;
+    }
+    
+    .container {
+      padding: 20px;
+    }
+    
+    .header {
+      text-align: center;
+      margin-bottom: 25px;
+      padding-bottom: 15px;
+      border-bottom: 2px solid rgba(255,255,255,0.2);
+    }
+    
+    .header h1 {
+      font-size: 22px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    
+    .header .icon {
+      font-size: 24px;
+    }
+    
+    .header .status {
+      font-size: 14px;
+      opacity: 0.9;
+      background: rgba(255,255,255,0.1);
+      padding: 4px 12px;
+      border-radius: 20px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+    
+    .stats-card {
+      background: rgba(255,255,255,0.1);
+      backdrop-filter: blur(10px);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .main-stat {
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    
+    .block-count {
+      font-size: 48px;
+      font-weight: bold;
+      line-height: 1;
+      margin-bottom: 5px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.3);
+    }
+    
+    .block-label {
+      font-size: 14px;
+      opacity: 0.9;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    
+    .stat-row {
+      display: flex;
+      justify-content: space-between;
+      padding: 10px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .stat-row:last-child {
+      border-bottom: none;
+    }
+    
+    .stat-label {
+      font-size: 14px;
+      opacity: 0.9;
+    }
+    
+    .stat-value {
+      font-weight: bold;
+      font-size: 16px;
+    }
+    
+    .country-stats {
+      background: rgba(255,255,255,0.1);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    
+    .country-stats h3 {
+      font-size: 16px;
+      margin-bottom: 15px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .country-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+    
+    .country-name {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    
+    .country-flag {
+      font-size: 16px;
+    }
+    
+    .country-count {
+      font-weight: bold;
+      background: rgba(255,255,255,0.2);
+      padding: 2px 10px;
+      border-radius: 10px;
+    }
+    
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 20px;
+    }
+    
+    .btn {
+      padding: 12px;
+      border: none;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      transition: all 0.3s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      font-size: 14px;
+    }
+    
+    .btn-primary {
+      background: #FF4444;
+      color: white;
+    }
+    
+    .btn-primary:hover {
+      background: #ff3333;
+      transform: translateY(-2px);
+    }
+    
+    .btn-secondary {
+      background: rgba(255,255,255,0.2);
+      color: white;
+    }
+    
+    .btn-secondary:hover {
+      background: rgba(255,255,255,0.3);
+    }
+    
+    .empty-state {
+      text-align: center;
+      padding: 30px 20px;
+      opacity: 0.8;
+    }
+    
+    .empty-state .icon {
+      font-size: 40px;
+      margin-bottom: 15px;
+      opacity: 0.7;
+    }
+    
+    .loading {
+      text-align: center;
+      padding: 40px 20px;
+    }
+    
+    .spinner {
+      width: 40px;
+      height: 40px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-top-color: white;
+      border-radius: 50%;
+      animation: spin 1s linear infinite;
+      margin: 0 auto 20px;
+    }
+    
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+    
+    .hidden {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1><span class="icon">🚫</span> India Blocker</h1>
+      <div class="status" id="status">Active - Blocking Indian profiles</div>
+    </div>
+    
+    <div id="loading" class="loading">
+      <div class="spinner"></div>
+      <p>Loading statistics...</p>
+    </div>
+    
+    <div id="content" class="hidden">
+      <div class="stats-card">
+        <div class="main-stat">
+          <div class="block-count" id="totalBlocked">0</div>
+          <div class="block-label">Jeets Blocked</div>
+        </div>
+        
+        <div class="stat-row">
+          <span class="stat-label">Last Updated</span>
+          <span class="stat-value" id="lastUpdated">Just now</span>
+        </div>
+        
+        <div class="stat-row">
+          <span class="stat-label">Cached Profiles</span>
+          <span class="stat-value" id="cachedProfiles">0</span>
+        </div>
+      </div>
+      
+      <div class="country-stats">
+        <h3><span class="icon">🌍</span> Blocked Jeets by Country</h3>
+        <div id="countryList">
+          <!-- Countries will be inserted here -->
+        </div>
+        <div id="noCountries" class="empty-state">
+          <div class="icon">🌐</div>
+          <p>No countries blocked yet</p>
+        </div>
+      </div>
+      
+      <div class="actions">
+        <button class="btn btn-secondary" id="clearCache">
+          <span>🗑️</span> Clear Cache
+        </button>
+        <button class="btn btn-primary" id="refreshStats">
+          <span>🔄</span> Refresh
+        </button>
+      </div>
+    </div>
+  </div>
+  
+  <script src="popup.js"></script>
+</body>
+</html>
